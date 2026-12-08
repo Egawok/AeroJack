@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEROJACK — Toko Online Jaket Premium</title>
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="akhir1.css" />
+  <!-- Font Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- =========================================================
+       STATE INPUTS (TANPA JAVASCRIPT: CHECKBOX & RADIO HACK)
+       ========================================================= -->
+  <!-- State Keranjang Belanja -->
+  <input type="checkbox" id="cart-toggle" class="state-input" />
+  <input type="checkbox" id="item-1" class="state-input" checked />
+  <input type="checkbox" id="item-2" class="state-input" />
+  <input type="checkbox" id="item-3" class="state-input" />
+  <input type="checkbox" id="item-4" class="state-input" />
+  <input type="checkbox" id="item-5" class="state-input" />
+  <input type="checkbox" id="item-6" class="state-input" />
+
+  <!-- State Filter Kategori -->
+  <input type="radio" name="category" id="cat-all" class="state-input" checked />
+  <input type="radio" name="category" id="cat-bomber" class="state-input" />
+  <input type="radio" name="category" id="cat-denim" class="state-input" />
+  <input type="radio" name="category" id="cat-hoodie" class="state-input" />
+  <input type="radio" name="category" id="cat-parka" class="state-input" />
+
+  <!-- =========================================================
+       HEADER & NAVBAR
+       ========================================================= -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <span class="brand-badge">AJ</span>
+        <span class="brand-name">AERO<span>JACK</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#koleksi">Koleksi</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#promo">Promo</a>
+      </nav>
+
+      <label for="cart-toggle" class="cart-btn" title="Buka Keranjang">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>Keranjang</span>
+        <span class="cart-dot"></span>
+      </label>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="pill-tag">KOLEKSI MUSIM INI 2026</span>
+        <h1>Tampil Tangguh &amp; Stylish di Segala Cuaca.</h1>
+        <p>
+          Eksplorasi kurasi jaket bomber, denim selvedge, hoodie heavyweight, hingga parka tahan angin dengan material premium dan potongan modern.
+        </p>
+        <div class="hero-actions">
+          <a href="#koleksi" class="btn btn-primary">Belanja Sekarang</a>
+          <a href="#promo" class="btn btn-outline">Lihat Diskon 30%</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>100%</strong>
+            <span>Bahan Tahan Angin</span>
+          </div>
+          <div>
+            <strong>4.9 ★</strong>
+            <span>Rating Pelanggan</span>
+          </div>
+          <div>
+            <strong>Gratis</strong>
+            <span>Ongkir Seluruh RI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Jaket Kulit & Bomber Hitam" />
+          <div class="hero-card-badge">
+            <span>BEST SELLER</span>
+            <strong>Aero Stealth Bomber</strong>
+            <p>Rp 489.000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       KEUNGGULAN PRODUK
+       ========================================================= -->
+  <section id="keunggulan" class="features">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <h3>Water-Repellent</h3>
+          <p>Lapisan luar menahan percikan air hujan ringan dan angin malam.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🧵</div>
+        <div>
+          <h3>Jahitan Presisi</h3>
+          <p>Konstruksi double-stitching kuat untuk pemakaian jangka panjang.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔄</div>
+        <div>
+          <h3>Tukar Ukuran Mudah</h3>
+          <p>Garansi tukar ukuran gratis dalam 7 hari jika kurang pas di badan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       KATALOG & FILTER KATEGORI
+       ========================================================= -->
+  <main id="koleksi" class="catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="sub-label">PILIH GAYAMU</span>
+          <h2>Katalog Jaket Terbaru</h2>
+        </div>
+
+        <!-- Tab Filter Kategori (Terhubung dengan Radio Input di atas) -->
+        <div class="filter-bar">
+          <label for="cat-all" class="filter-tab tab-all">Semua</label>
+          <label for="cat-bomber" class="filter-tab tab-bomber">Bomber</label>
+          <label for="cat-denim" class="filter-tab tab-denim">Denim</label>
+          <label for="cat-hoodie" class="filter-tab tab-hoodie">Hoodie</label>
+          <label for="cat-parka" class="filter-tab tab-parka">Parka</label>
+        </div>
+      </div>
+
+      <!-- GRID PRODUK -->
+      <div class="product-grid">
+
+        <!-- PRODUK 1: BOMBER -->
+        <article class="product-card cat-bomber">
+          <div class="product-img-wrap">
+            <span class="badge-tag">Terlaris</span>
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Aero MA-1 Olive Bomber" />
+            <a href="#modal-1" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Bomber</span>
+            <h3>Aero MA-1 Olive Bomber</h3>
+            <p class="product-desc">Nilon parasut premium dengan furing quilted hangat.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 459.000</span>
+                <span class="price-old">Rp 599.000</span>
+              </div>
+              <label for="item-1" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUK 2: DENIM -->
+        <article class="product-card cat-denim">
+          <div class="product-img-wrap">
+            <span class="badge-tag badge-new">Baru</span>
+            <img src="/IRDT.jpg" alt="Indigo Raw Trucker Denim" />
+            <a href="#modal-2" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Denim</span>
+            <h3>Indigo Raw Trucker Denim</h3>
+            <p class="product-desc">Katun denim 14oz klasik dengan kancing logam antik.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 529.000</span>
+              </div>
+              <label for="item-2" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUK 3: HOODIE -->
+        <article class="product-card cat-hoodie">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Urban Heavyweight Hoodie" />
+            <a href="#modal-3" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Hoodie</span>
+            <h3>Urban Heavyweight Hoodie</h3>
+            <p class="product-desc">Cotton fleece 380gsm lembut dengan potongan boxy fit.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 349.000</span>
+                <span class="price-old">Rp 420.000</span>
+              </div>
+              <label for="item-3" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUK 4: PARKA -->
+        <article class="product-card cat-parka">
+          <div class="product-img-wrap">
+            <span class="badge-tag">Waterproof</span>
+            <img src="/ANPB.jpg" alt="Alpine Storm Parka" />
+            <a href="#modal-4" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Parka</span>
+            <h3>Alpine Storm Parka</h3>
+            <p class="product-desc">Jaket gunung &amp; touring tahan hujan dengan 6 saku.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 649.000</span>
+              </div>
+              <label for="item-4" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUK 5: BOMBER -->
+        <article class="product-card cat-bomber">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Midnight Faux-Leather Bomber" />
+            <a href="#modal-5" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Bomber</span>
+            <h3>Midnight Faux-Leather Bomber</h3>
+            <p class="product-desc">Kulit sintetis matte elegan untuk tampilan malam hari.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 579.000</span>
+              </div>
+              <label for="item-5" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUK 6: PARKA -->
+        <article class="product-card cat-parka">
+          <div class="product-img-wrap">
+            <span class="badge-tag badge-new">Promo</span>
+            <img src="/NFFP.jpg" alt="Nordic Field Fishtail Parka" />
+            <a href="#modal-6" class="quick-view">Lihat Detail</a>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Parka</span>
+            <h3>Nordic Field Fishtail Parka</h3>
+            <p class="product-desc">Desain fishtail klasik dengan kerah tinggi anti angin.</p>
+            <div class="product-footer">
+              <div class="price">
+                <span class="price-now">Rp 589.000</span>
+                <span class="price-old">Rp 710.000</span>
+              </div>
+              <label for="item-6" class="add-cart-label">
+                <span class="text-add">+ Keranjang</span>
+                <span class="text-added">✓ Di Keranjang</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       BANNER PROMO
+       ========================================================= -->
+  <section id="promo" class="promo-section">
+    <div class="container">
+      <div class="promo-box">
+        <div>
+          <span class="pill-tag">PENAWARAN TERBATAS</span>
+          <h2>Diskon 30% Pembelian Jaket Kedua!</h2>
+          <p>Gunakan kode voucher <strong>AERO30</strong> saat konfirmasi pesanan melalui WhatsApp atau formulir checkout.</p>
+        </div>
+        <a href="#koleksi" class="btn btn-primary">Pilih Jaket Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="brand">
+          <span class="brand-badge">AJ</span>
+          <span class="brand-name">AERO<span>JACK</span></span>
+        </a>
+        <p class="footer-desc">
+          Brand outerwear lokal dengan standar kualitas internasional. Dirancang untuk kenyamanan berkendara dan gaya harian.
+        </p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <ul>
+          <li>Jaket Bomber</a></li>
+          <li>Jaket Denim</a></li>
+          <li>Hoodie Heavyweight</a></li>
+          <li>Jaket Parka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <ul>
+          <li>Panduan Ukuran</li>
+          <li>Kebijakan Retur</li>
+          <li>Info Pengiriman</li>
+          <li>Hubungi Kami <a href="https://api.whatsapp.com/send?phone=6283869712192&text=Hi">+6283869712192</a>atau juga alamat email <a href="https://www.gmail.com">rafaega415@gmail.com </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AEROJACK Rafa Ega XRPL-3 SMKN 2 Kota Mojokerto</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OVER KERANJANG BELANJA (CSS CHECKBOX HACK)
+       ========================================================= -->
+  <label for="cart-toggle" class="cart-overlay" aria-label="Tutup Keranjang"></label>
+  <aside class="cart-drawer">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <label for="cart-toggle" class="close-btn">&times;</label>
+    </div>
+
+    <div class="cart-body">
+      <!-- Item 1 -->
+      <div class="cart-item item-row-1">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=150&q=80" alt="Bomber" />
+        <div class="cart-item-detail">
+          <h4>Aero MA-1 Olive Bomber</h4>
+          <span>Rp 459.000</span>
+        </div>
+        <label for="item-1" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="cart-item item-row-2">
+        <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=150&q=80" alt="Denim" />
+        <div class="cart-item-detail">
+          <h4>Indigo Raw Trucker Denim</h4>
+          <span>Rp 529.000</span>
+        </div>
+        <label for="item-2" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="cart-item item-row-3">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=150&q=80" alt="Hoodie" />
+        <div class="cart-item-detail">
+          <h4>Urban Heavyweight Hoodie</h4>
+          <span>Rp 349.000</span>
+        </div>
+        <label for="item-3" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="cart-item item-row-4">
+        <img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=150&q=80" alt="Parka" />
+        <div class="cart-item-detail">
+          <h4>Alpine Storm Parka</h4>
+          <span>Rp 649.000</span>
+        </div>
+        <label for="item-4" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="cart-item item-row-5">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=150&q=80" alt="Leather Bomber" />
+        <div class="cart-item-detail">
+          <h4>Midnight Faux-Leather Bomber</h4>
+          <span>Rp 579.000</span>
+        </div>
+        <label for="item-5" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="cart-item item-row-6">
+        <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=150&q=80" alt="Fishtail Parka" />
+        <div class="cart-item-detail">
+          <h4>Nordic Field Fishtail Parka</h4>
+          <span>Rp 589.000</span>
+        </div>
+        <label for="item-6" class="remove-item" title="Hapus">Hapus</label>
+      </div>
+
+      <p class="empty-cart-msg">Keranjang kamu masih kosong. Klik tombol <strong>+ Keranjang</strong> pada produk untuk menambahkan.</p>
+    </div>
+
+    <div class="cart-footer">
+      <form action="#checkout-sukses" class="checkout-form">
+        <input type="text" placeholder="Nama Penerima" required />
+        <input type="text" placeholder="Alamat Lengkap / Kota" required />
+        <button type="submit" class="btn btn-primary btn-full">Checkout Sekarang</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL DETAIL PRODUK (:target CSS)
+       ========================================================= -->
+  <div id="modal-1" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Aero MA-1 Olive Bomber" />
+      <div class="modal-content">
+        <span class="product-cat">Bomber Series</span>
+        <h3>Aero MA-1 Olive Bomber</h3>
+        <p class="modal-price">Rp 459.000</p>
+        <p>Dibuat dari bahan taslan parasut anti angin dengan lapisan dalam dakron tipis yang tetap sejuk dipakai siang maupun malam.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size1" /><span>S</span></label>
+            <label><input type="radio" name="size1" checked /><span>M</span></label>
+            <label><input type="radio" name="size1" /><span>L</span></label>
+            <label><input type="radio" name="size1" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-1" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-2" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" alt="Indigo Raw Trucker Denim" />
+      <div class="modal-content">
+        <span class="product-cat">Denim Series</span>
+        <h3>Indigo Raw Trucker Denim</h3>
+        <p class="modal-price">Rp 529.000</p>
+        <p>Denim tebal 14oz yang kokoh, dilengkapi 2 saku dada berkancing dan 2 saku samping tersembunyi.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size2" /><span>S</span></label>
+            <label><input type="radio" name="size2" checked /><span>M</span></label>
+            <label><input type="radio" name="size2" /><span>L</span></label>
+            <label><input type="radio" name="size2" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-2" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-3" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Urban Heavyweight Hoodie" />
+      <div class="modal-content">
+        <span class="product-cat">Hoodie Series</span>
+        <h3>Urban Heavyweight Hoodie</h3>
+        <p class="modal-price">Rp 349.000</p>
+        <p>Kain cotton fleece 380gsm tebal, tidak mudah berbulu, dengan tudung ganda yang kokoh berdiri.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size3" /><span>S</span></label>
+            <label><input type="radio" name="size3" checked /><span>M</span></label>
+            <label><input type="radio" name="size3" /><span>L</span></label>
+            <label><input type="radio" name="size3" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-3" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-4" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=80" alt="Alpine Storm Parka" />
+      <div class="modal-content">
+        <span class="product-cat">Parka Series</span>
+        <h3>Alpine Storm Parka</h3>
+        <p class="modal-price">Rp 649.000</p>
+        <p>Dilengkapi resleting tahan air (waterproof zipper), velcro di pergelangan tangan, serta tali serut pinggang.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size4" /><span>S</span></label>
+            <label><input type="radio" name="size4" checked /><span>M</span></label>
+            <label><input type="radio" name="size4" /><span>L</span></label>
+            <label><input type="radio" name="size4" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-4" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-5" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Midnight Faux-Leather Bomber" />
+      <div class="modal-content">
+        <span class="product-cat">Bomber Series</span>
+        <h3>Midnight Faux-Leather Bomber</h3>
+        <p class="modal-price">Rp 579.000</p>
+        <p>Material PU leather lembut tidak kaku, tidak mudah mengelupas, dan memberikan siluet tegas.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size5" /><span>S</span></label>
+            <label><input type="radio" name="size5" checked /><span>M</span></label>
+            <label><input type="radio" name="size5" /><span>L</span></label>
+            <label><input type="radio" name="size5" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-5" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-6" class="modal">
+    <a href="#koleksi" class="modal-backdrop"></a>
+    <div class="modal-box">
+      <a href="#koleksi" class="modal-close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80" alt="Nordic Field Fishtail Parka" />
+      <div class="modal-content">
+        <span class="product-cat">Parka Series</span>
+        <h3>Nordic Field Fishtail Parka</h3>
+        <p class="modal-price">Rp 589.000</p>
+        <p>Bahan kanvas katun pekat dengan bagian belakang memanjang khas fishtail militer klasik.</p>
+        <div class="size-selector">
+          <span>Pilih Ukuran:</span>
+          <div class="sizes">
+            <label><input type="radio" name="size6" /><span>S</span></label>
+            <label><input type="radio" name="size6" checked /><span>M</span></label>
+            <label><input type="radio" name="size6" /><span>L</span></label>
+            <label><input type="radio" name="size6" /><span>XL</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <label for="item-6" class="btn btn-primary">Tambah / Hapus Keranjang</label>
+          <a href="#koleksi" class="btn btn-outline">Tutup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI CHECKOUT -->
+  <div id="checkout-sukses" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box modal-success">
+      <div class="success-icon">✓</div>
+      <h3>Pesanan Berhasil Dibuat!</h3>
+      <p>Terima kasih telah berbelanja di <strong>AEROJACK</strong>. Tim kami akan segera memproses pengiriman jaket pilihanmu.</p>
+      <a href="#" class="btn btn-primary">Kembali ke Toko</a>
+    </div>
+  </div>
+
+</body>
+</html>
